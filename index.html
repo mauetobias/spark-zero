@@ -27,11 +27,11 @@ small.on{opacity:1}
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
-<button id="b" aria-label="Licht anmachen"></button>
+<button id="b" aria-label="Den Funken überspringen lassen"></button>
 <main>
 <h1 id="w" aria-label="Spark Zero"><b>spark</b>zer<span id="o">o</span></h1>
 <p>Hier wird gerade dran gearbeitet.</p>
-<small id="h">Tipp auf das Licht</small>
+<small id="h">Tipp auf den Funken</small>
 </main>
 <script>
 const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),b=$('b'),h=$('h'),w=$('w'),o=$('o');
@@ -77,14 +77,14 @@ function frame(now){
     if(k<1){const f=R*1.55+90,g=x.createRadialGradient(lx,ly,R*.8,lx,ly,f);g.addColorStop(0,'rgba(255,196,120,.95)');g.addColorStop(.3,'rgba(255,128,44,.42)');g.addColorStop(1,'rgba(255,90,20,0)');x.fillStyle=g;x.fillRect(0,0,W,H);mask(R*2.1+160,.6,'255,190,130')}
     const g=x.createRadialGradient(lx,ly,0,lx,ly,maxR);g.addColorStop(0,'#fffdf8');g.addColorStop(1,'#fff1db');
     x.save();x.fillStyle=g;x.beginPath();x.arc(lx,ly,Math.max(2,R),0,7);x.fill();x.clip();mask(maxR*1.5,.3*Math.max(.35,1-Math.max(0,u-.6)/1.4),'214,150,92');x.restore();dot('#f0710f');
-    if(u>3){h.textContent='Licht wieder aus';h.className='on'}
+    if(u>3){h.textContent='Nochmal von vorn';h.className='on'}
   }
   requestAnimationFrame(frame)}
 b.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')want=Math.max(0,1-Math.hypot(e.clientX-lx,e.clientY-ly)/(fs*2.2))});
 b.addEventListener('pointerleave',()=>want=0);
 b.addEventListener('click',()=>{const n=performance.now();
-  if(hell){if(n-tz<1200)return;hell=false;t0=n;near=want=0;h.textContent='Tipp auf das Licht';b.setAttribute('aria-label','Licht anmachen')}
-  else{hell=true;tz=n;h.className='';b.setAttribute('aria-label','Licht ausmachen')}
+  if(hell){if(n-tz<1200)return;hell=false;t0=n;near=want=0;h.textContent='Tipp auf den Funken';b.setAttribute('aria-label','Den Funken überspringen lassen')}
+  else{hell=true;tz=n;h.className='';b.setAttribute('aria-label','Nochmal von vorn')}
   document.body.className=hell?'hell':'';document.querySelector('meta[name=theme-color]').content=hell?'#fff1db':'#060608'});
 addEventListener('resize',size);document.fonts.ready.then(()=>{size();requestAnimationFrame(frame)});
 </script>
