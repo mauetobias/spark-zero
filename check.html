@@ -31,9 +31,10 @@ main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:clamp(20px,6vh,72px
 @media(hover:hover){.liste button:hover{border-color:var(--licht)}}
 .liste button[aria-pressed=true]{background:var(--licht);border-color:var(--licht);color:var(--tinte)}
 label{display:block;margin-top:20px;font-weight:650}
-input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1.5px solid rgba(247,239,226,.45);border-radius:14px;background:var(--hell);color:var(--tinte);font:400 17px/1.45 Archivo,system-ui,sans-serif}
+input:not([type=checkbox],[type=radio]),textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1.5px solid rgba(247,239,226,.45);border-radius:14px;background:var(--hell);color:var(--tinte);font:400 17px/1.45 Archivo,system-ui,sans-serif}
 textarea{min-height:9.5em;resize:vertical;margin-top:28px}
 .haken{display:flex;gap:14px;align-items:flex-start;font-weight:400;cursor:pointer;padding:6px 0}
+fieldset{border:0;margin:0 0 12px;padding:0}legend{font-weight:650;padding:0;margin-bottom:4px}
 .haken input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--glut)}
 .unten{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:32px}
 .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:27px;background:var(--licht);color:var(--tinte);font:700 17px/1.1 Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation}
@@ -46,7 +47,7 @@ textarea{min-height:9.5em;resize:vertical;margin-top:28px}
 .tipps{list-style:none;display:grid;margin-top:14px;border-top:1.5px solid rgba(247,239,226,.35)}
 .tipps li{padding:16px 0;border-bottom:1.5px solid rgba(247,239,226,.35)}.tipps b{display:block;font-weight:750;font-size:18px}
 .aufgabe{background:var(--hell);color:var(--tinte);padding:clamp(22px,4vw,36px);margin-top:36px;border-radius:20px}.aufgabe h2{margin-top:0}.aufgabe p{margin-top:12px}.aufgabe ol{margin:14px 0 0;padding-left:1.3em;display:grid;gap:6px}.aufgabe .knopf{background:var(--tinte);color:#fff;margin-top:20px}
-footer{padding:20px var(--rand) 28px;font-size:16px;color:#e6d6c0;display:flex;flex-wrap:wrap;gap:4px 22px}footer a{min-height:44px;display:inline-flex;align-items:center}
+footer{padding:20px var(--rand) 28px;font-size:16px;color:#e6d6c0;display:flex;flex-wrap:wrap;gap:4px 22px}footer span{flex:1 1 100%;max-width:38rem}footer a{min-height:44px;display:inline-flex;align-items:center}
 @media(prefers-reduced-motion:no-preference){.rein{animation:rein .28s cubic-bezier(.2,.7,.2,1)}@keyframes rein{from{opacity:0;transform:translateY(14px)}}}
 @media(prefers-reduced-motion:reduce){body::before{transition:none}}
 </style>
@@ -55,7 +56,7 @@ footer{padding:20px var(--rand) 28px;font-size:16px;color:#e6d6c0;display:flex;f
 <p class="probe" id="probe" hidden>Vorschau: Es wird nichts verschickt.</p>
 <header><a class="wort" href="./" aria-label="Spark Zero, zur Startseite"><b>spark</b>zero</a><span id="zaehler" aria-live="polite"></span></header>
 <main id="m"><noscript><h1>Der Check braucht JavaScript.</h1><p class="hilfe">Schreib mir sonst gern über die Startseite.</p></noscript></main>
-<footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<footer><span>Spark Zero ist noch in Vorbereitung. Hier gibt es nichts zu kaufen, und ich nehme gerade keine Aufträge an.</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
 <script type="module">
 import { V, FORMULARE, TEXT_MAX, pruefe, punkte, stufe } from "./fragen.js";
 // Nur auf der echten Adresse wird verschickt, überall sonst ist es eine Vorschau.
@@ -117,7 +118,7 @@ function ergebnis() {
   if (art === "nachfolge") {
     const liste = Object.entries(TIPPS).map(([k, v]) => v[a[k]]).filter(Boolean).slice(0, 3);
     if (liste.length) h += `<h2>${liste.length > 1 ? "Das würde ich zuerst angehen" : "Das würde ich angehen"}</h2><ul class="tipps">` + liste.map((x) => `<li><b>${x[0]}</b>${x[1]}</li>`).join("") + "</ul>";
-    h += `<h2>Soll ich mir das ansehen?</h2><p>Lass mir deine E-Mail da, dann lese ich deine Antworten selbst und melde mich.</p>`;
+    h += `<p>Das sind allgemeine Tipps aus deinen Antworten und keine Rechts- oder Steuerberatung.</p><h2>Soll ich mir das ansehen?</h2><p>Lass mir deine E-Mail da, dann lese ich deine Antworten selbst und melde mich.</p>`;
   } else {
     const plus = [], minus = [];
     if (["geld", "nutzen", "orga"].includes(a.beweis)) plus.push(["Du hast schon etwas durchgezogen", "Das zählt für mich mehr als jeder Abschluss."]); else minus.push(["Dir fehlt noch ein Beweis", "Kein Problem. Die Aufgabe unten ist genau dafür da."]);
@@ -134,7 +135,7 @@ function ergebnis() {
 const aufgabe = (s) => `<section class="aufgabe"><h2>Deine Aufgabe für 72 Stunden</h2>` + (s === "zehn"
   ? `<p><strong>Finde drei Menschen, die 10 Euro zahlen würden, wenn du ihr Problem löst.</strong> Bring mir einen Beweis dafür. Bauen musst du noch nichts.</p>`
   : `<p><strong>Finde ein Problem, das drei von fünf Leuten haben.</strong> Such dir fünf Menschen mit einem eigenen Laden oder einem Job, den du spannend findest. Frag, was sie jede Woche nervt, und hör zu.</p>`)
-  + `<p>So viel ist dein Beweis wert, von gut bis richtig stark:</p><ol><li>Du hast mit Leuten gesprochen</li><li>Leute haben sich eingetragen</li><li>Du hast Zusagen schwarz auf weiß</li><li>Jemand hat wirklich bezahlt</li></ol><p>Nimm nur Geld an, wenn du es zurückgibst, falls nichts daraus wird. Gib keine Namen von anderen weiter.</p><a class="knopf" href="#aufgabe" data-link>Link zum Abgeben kopieren</a></section>`;
+  + `<p>So viel ist dein Beweis wert, von gut bis richtig stark:</p><ol><li>Du hast mit Leuten gesprochen</li><li>Leute haben sich eingetragen</li><li>Du hast Zusagen schwarz auf weiß</li><li>Jemand hat wirklich bezahlt</li></ol><p>Nimm nur Geld an, wenn du es zurückgibst, falls nichts daraus wird. Gib keine Namen von anderen weiter.</p><p><strong>Du bist unter 18?</strong> Dann nimm gar kein Geld an, eine Zusage zählt genauso viel. Sag deinen Eltern Bescheid und frag Leute, die du kennst oder die in ihrem Laden stehen.</p><a class="knopf" href="#aufgabe" data-link>Link zum Abgeben kopieren</a></section>`;
 
 function kontakt() {
   const x = FORMULARE[art].extra;
@@ -144,24 +145,30 @@ function kontakt() {
   <label>Wo bist du zu Hause? (freiwillig)<input name="ort" autocomplete="address-level2" maxlength="80"></label>
   <div class="honig" aria-hidden="true"><label>Webseite<input name="web" tabindex="-1" autocomplete="off"></label></div>
   <div style="margin-top:24px">${x ? `<label class="haken"><input type="checkbox" name="extra"><span>${e(x.text)} (freiwillig)</span></label>` : ""}
-  ${art === "nachfolge" ? "" : `<label class="haken"><input type="checkbox" name="alt" required><span>Ich bin mindestens 18.</span></label>`}
+  ${art === "nachfolge" ? "" : `<fieldset><legend>Wie alt bist du?</legend><label class="haken"><input type="radio" name="alt" value="18"><span>18 oder älter</span></label><label class="haken"><input type="radio" name="alt" value="16"><span>16 oder 17. Meine Eltern wissen Bescheid, dass ich das hier mache.</span></label><label class="haken"><input type="radio" name="alt" value="unter"><span>Jünger als 16</span></label></fieldset>`}
   <label class="haken"><input type="checkbox" name="ok" required><span>Tobias darf meine Antworten speichern, sie automatisch vorsortieren lassen und mir dazu schreiben. Entscheiden tut er selbst. Das kann ich jederzeit widerrufen, dann löscht er alles. Mehr steht im <a href="datenschutz.html" target="_blank">Datenschutz</a>.</span></label></div>
   <p class="fehler" role="alert"></p><div class="unten"><button class="knopf" type="submit">Abschicken</button><button class="leer" type="button" data-zurueck>Zurück</button></div></form>`, "Fast fertig");
   nr = FORMULARE[art].fragen.length + 1;
+}
+// Unter 16 darf ich ohne die Eltern nichts speichern (Art. 8 DSGVO). Die Eingaben werden deshalb sofort vergessen.
+function jung() {
+  try { sessionStorage.removeItem("sz-check") } catch {}
+  nr = -1; a = {}; zeig(`<div class="ergebnis"><h1>Cool, dass du jetzt schon Bock hast.</h1><p>Unter 16 darf ich deine Daten ohne deine Eltern nicht speichern. Es wurde deshalb nichts abgeschickt.</p><p>Die 72 Stunden kannst du trotzdem machen, einfach für dich. Oder deine Eltern schreiben mir, dann schauen wir zusammen.</p><div class="unten"><a class="knopf" href="./">Zur Startseite</a></div></div>`, "");
 }
 async function senden(form) {
   const x = m.querySelector(".fehler"), d = new FormData(form), k = form.querySelector(".knopf");
   const name = d.get("name").trim(), mail = d.get("mail").trim();
   if (!name) { x.textContent = "Wie heißt du?"; form.name.focus?.(); return }
   if (!/^\S+@\S+\.\S{2,}$/.test(mail)) { x.textContent = "Schau bitte noch mal auf deine E-Mail."; return }
-  if (art !== "nachfolge" && !d.get("alt")) { x.textContent = "Mitmachen kannst du ab 18."; return }
+  if (art !== "nachfolge" && !d.get("alt")) { x.textContent = "Sag mir bitte noch, wie alt du bist."; return }
+  if (art !== "nachfolge" && d.get("alt") === "unter") return jung();
   if (!d.get("ok")) { x.textContent = "Ohne deine Zustimmung darf ich nichts speichern."; return }
   const { antworten, fehlt } = pruefe(art, a);
   if (fehlt.length) { nr = FORMULARE[art].fragen.findIndex((f) => f.id === fehlt[0]); return frage() }
   if (sperre) return; sperre = true; k.disabled = true; k.textContent = "Wird geschickt"; x.textContent = "";
   try {
     if (ECHT) {
-      const r = await fetch(ZIEL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ v: V, art, antworten, name, mail, ort: d.get("ort").trim(), extra: !!d.get("extra"), alt: !!d.get("alt"), ok: true, web: d.get("web"), dauer: Date.now() - beginn }) });
+      const r = await fetch(ZIEL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ v: V, art, antworten, name, mail, ort: d.get("ort").trim(), extra: !!d.get("extra"), alt: d.get("alt") || "", ok: true, web: d.get("web"), dauer: Date.now() - beginn }) });
       const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Das hat nicht geklappt. Versuch es bitte gleich noch mal.");
     }
     try { sessionStorage.removeItem("sz-check") } catch {}
