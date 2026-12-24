@@ -12,3 +12,9 @@ Hauptadresse: sparkze.ro (Dynadot). sparkzero.de (Strato) leitet dorthin weiter.
 ## Vor dem Veröffentlichen
 - `impressum.html` und `datenschutz.html` sind Platzhalter.
 - Die Gründer-Challenge ist vorbereitet, aber mit `hidden` ausgeblendet. Es fehlt der Name.
+
+## Check (check.html, fragen.js)
+- Drei Formulare: `#nachfolge` (Übergabe-Check), `#gruenden` (Kurz-Check mit 72-Stunden-Aufgabe), `#aufgabe` (Ergebnis abgeben). Auswertung sofort im Browser.
+- Abgeschickt wird nur auf sparkze.ro, an `/api/anfrage` der Zentrale. Dort entsteht eine Aufgabe in „Holding-UG“. Überall sonst läuft die Seite als Vorschau.
+- `fragen.js` liegt gleich im Repo zentrale (`web/functions/_fragen.js`). Bei Änderungen `V` erhöhen, kopieren und beide veröffentlichen, zuerst die Zentrale.
+- Annahme abschalten: in Cloudflare die Variable `ANFRAGE_AUS` auf `1` setzen.
